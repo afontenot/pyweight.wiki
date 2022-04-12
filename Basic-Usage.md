@@ -70,7 +70,7 @@ that you will do this. PyWeight will continue to work if you
 occasionally miss a day, but some other program would likely serve
 your needs better if you plan to only record your weight on a weekly
 basis. For the reasoning behind this behavior, see the
-[Technical Concepts](Technical%20Concepts.html) page or the
+[Technical Concepts](Technical-Concepts) page or the
 associated
 [blog post](https://adamfontenot.com/post/statistics-assisted_weight_loss_with_pyweight).
 
@@ -120,7 +120,7 @@ we should expect your rate of weight loss to increase. Therefore
 PyWeight will begin a new linear segment for the diet every time it
 suggests an adjustment. Each new segment has an extra constraint: it
 is forced to be continuous with each preceding segment. See the
-[Technical Concepts](Technical%20Concepts.html) page for more about
+[Technical Concepts](Technical-Concepts) page for more about
 this.
 
 Whenever you want to change the rate at which you are gaining or
@@ -183,7 +183,7 @@ adjustment day. This is because the program is built around the
 assumption that your weight will change at a linear rate, making
 a simple linear regression a reasonable approach for estimating
 your true weight loss over time. See the
-[Technical Concepts](Technical%20Concepts.html) page for more.
+[Technical Concepts](Technical-Concepts) page for more.
 
 ![Fig 6. Mid-period diet advice example](https://raw.githubusercontent.com/afontenot/pyweight/main/docs/images/diet_advice_2.png)
 
