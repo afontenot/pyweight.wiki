@@ -1,3 +1,10 @@
+:information_source: NOTICE
+
+The normative version of this reference is in the [source tree](https://github.com/afontenot/pyweight/tree/main/docs).
+
+This file contains an attempt to rerender this information using Github's Markdown variant. 
+The result is somewhat flawed, and probably won't work at all for users using dark mode.
+
 # PyWeight Technical Concepts
 
 This document explains the theoretical background for the PyWeight
@@ -27,9 +34,9 @@ smoothed daily measurements. This basic idea was originally suggested
 by [The Hacker's Diet](https://www.fourmilab.ch/hackdiet/), though
 PyWeight contains a number of improvements.
 
-For a given period of $d$ days, if the weight loss goal was $g$
-kilograms and the actual weight loss was $w$ kilograms, then the
-difference between the goal and the actual change is $(g - w) / d$,
+For a given period of *d* days, if the weight loss goal was *g*
+kilograms and the actual weight loss was *w* kilograms, then the
+difference between the goal and the actual change is *(g - w) / d*,
 in kilograms per day.
 
 This approach not only gets rid of most fluctuations (by taking the
@@ -46,10 +53,10 @@ to actual meal-time decisions.
 
 Therefore, PyWeight needs to estimate how many calories are
 associated with a given quantity of weight loss. If we can calculate
-the size of the calorie deficit required to lose $g$ kilograms, and
-the size of the deficit required to lose $w$ kilograms, then we can
+the size of the calorie deficit required to lose *g* kilograms, and
+the size of the deficit required to lose *w* kilograms, then we can
 trivially calculate the number of calories the user missed their
-target by over the $d$ day period, and therefore how many calories
+target by over the *d* day period, and therefore how many calories
 they missed their target by on a daily basis.
 
 The constraint this program works under is that this calculation has
@@ -74,8 +81,8 @@ reducing the amount of mass the body permanently stores.
 
 This suggests a straightforward way of determining the size of the
 deficit required to lose a kilogram of mass. If an individual eats
-$n$ fewer calories than their body consumes over a period of time,
-those $n$ calories will necessarily (by conservation of energy) be
+*n* fewer calories than their body consumes over a period of time,
+those *n* calories will necessarily (by conservation of energy) be
 taken from its energy stores instead. If these energy stores are in
 the form of fat tissue, we can determine the expected amount of
 weight loss associated with the deficit using the typical energy
@@ -92,7 +99,7 @@ weeks, months, or years.
 
 Unfortunately, this commonly held belief is wrong: a pound of fat
 contains about 4280 calories (just over 9400 calories per 
-kilogram).[^1] Obviously, fixing the incorrect value would not be too
+kilogram).<sup name="a1">[1](#f1)</sup> Obviously, fixing the incorrect value would not be too
 difficult, but the apparent straightforwardness of this approach
 masks two crucial assumptions:
 
@@ -126,14 +133,14 @@ weight over time follows a simple first order differential equation.
 Assuming the Mifflin - St. Jeor equation accurately describes the
 behavior of metabolism, weight over time is:
 
-$$\frac{\mathit{dx}}{\mathit{dt}} = \frac{intake + activity\left(b - 10 x\right)}{7700}$$
+![\frac{\mathit{dx}}{\mathit{dt}} = \frac{intake + activity\left(b - 10 x\right)}{7700}](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+%5Cfrac%7B%5Cmathit%7Bdx%7D%7D%7B%5Cmathit%7Bdt%7D%7D+%3D+%5Cfrac%7Bintake+%2B+activity%5Cleft%28b+-+10+x%5Cright%29%7D%7B7700%7D)
 
-where $b$ is the constant
+where *b* is the constant
 
-$$b = 6.25 \mathit{height} - 5 \mathit{age} + 166 \mathit{sex} - 161$$
+![b = 6.25 \mathit{height} - 5 \mathit{age} + 166 \mathit{sex} - 161](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+b+%3D+6.25+%5Cmathit%7Bheight%7D+-+5+%5Cmathit%7Bage%7D+%2B+166+%5Cmathit%7Bsex%7D+-+161)
 
-Here, $\mathit{intake}$ is the daily calories
-consumed, $\mathit{activity}$ is a multiplier indicating the level of activity
+Here, *intake* is the daily calories
+consumed, *activity* is a multiplier indicating the level of activity
 relative to the BMR (e.g. 1.4 indicates a fairly inactive adult), and
 sex is 0 for women and 1 for men. Units are calories, centimeters,
 and years. Note that the 7700 value reflects the expected energy
@@ -169,7 +176,7 @@ weight (lower or higher) and was trying to get back to that. The
 NIDDK model of diet performance suggests that someone who is 235 lbs,
 having recently gained 85 pounds will consume about 400 more calories
 per day than an otherwise metabolically equivalent individual of the
-same weight who recently lost 85 pounds.[^2] [^3]
+same weight who recently lost 85 pounds.<sup name="a2">[2](#f2)</sup> <sup name="a3">[3](#f3)</sup>
 
 This effect is partially explained by differences in body
 composition. Lean body mass requires more energy to maintain than
@@ -177,8 +184,8 @@ does fat. But there may also be some active component, whereby the
 body reduces its metabolic rate following weight loss more than can
 be explained by changes in body composition.
 
-The existence of this effect --- at all --- is contentious. Some
-studies found no such effect.[^4]
+The existence of this effect — at all — is contentious. Some
+studies found no such effect.<sup name="a4">[4](#f4)</sup>
 
 We suggest that while such an effect may make sense both
 physiologically and in terms of selective pressure, it is likely to
@@ -216,7 +223,7 @@ As it turns out, while both of these claims in incorrect, their
 effects point in opposite directions and therefore 3500 calories / 
 pound is a more reasonable estimate than expected. As it turns out,
 the lean body mass lost during weight reduction has a typical density
-of about 824 calories a pound[^1], and therefore the 3500 calorie
+of about 824 calories a pound<sup name="a1">[1](#f1)</sup>, and therefore the 3500 calorie
 per pound estimate is almost exactly right if about 75% of the weight
 you lose is from fat.
 
@@ -229,17 +236,17 @@ individuals for very little fat mass, and approaching some high
 fraction (though not 1) for individuals with a large amount of fat
 losing a comparatively small amount of weight.
 
-Hall[^5] and Hall et. al[^6] provide a model describing the
+Hall<sup name="a5">[5](#f5)</sup> and Hall et. al<sup name="a6">[6](#f6)</sup> provide a model describing the
 behavior of this ratio, and it is this model on which PyWeight's
 calculation of weight loss composition is based.
 
-The Hall paper takes an equation from Forbes[^7]:
+The Hall paper takes an equation from Forbes<sup name="a7">[7](#f7)</sup>:
 
-$$L = 10.4 \ln F + 14.2$$
+![L = 10.4 \ln F + 14.2](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+L+%3D+10.4+%5Cln+F+%2B+14.2)
 
 Looking at this equation, we can see that it suggests a static
-relationship between fat mass $F$ and lean mass
-$L$. An individual described by this equation with only
+relationship between fat mass *F* and lean mass
+*L*. An individual described by this equation with only
 one kilogram of fat would have 14.2 kilograms of fat free mass. Such
 an equation clearly could not describe everyone. Forbes' equation was
 an empirical fit to a number of physically similar women.
@@ -247,28 +254,27 @@ an empirical fit to a number of physically similar women.
 Hall effectively conjectures that this relationship extends to other
 body types as well, satisfying the equation
 
-$$L = 10.4 \ln F + A$$
+![L = 10.4 \ln F + A](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+L+%3D+10.4+%5Cln+F+%2B+A)
 
-for a constant $A$ specific to each body type. 
+for a constant *A* specific to each body type. 
 
-If we let $L_i$, $L_f$, and
-$F_i$, $F_f$ describe the body's lean and fat masses before
+If we let *L<sub>i</sub>*, *L<sub>f</sub>*, and
+*F<sub>i</sub>*, *F<sub>f</sub>* describe the body's lean and fat masses before
 and after weight loss (respectively), then since by definition
-$L_f = L_i + \Delta L$,
+*L<sub>f</sub> = L<sub>i</sub> + ΔL*,
 
-$$10.4 \ln{F_f} + A = 10.4 \ln{F_i} + A + \Delta L$$
+![10.4 \ln{F_f} + A = 10.4 \ln{F_i} + A + \Delta L](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+10.4+%5Cln%7BF_f%7D+%2B+A+%3D+10.4+%5Cln%7BF_i%7D+%2B+A+%2B+%5CDelta+L)
 
-and the $A$ on each side of the equation conveniently drops out. At
+and the *A* on each side of the equation conveniently drops out. At
 first glance this equation doesn't seem to have simplified things,
-but notice that $\Delta L$ is just the portion of total
+but notice that *ΔL* is just the portion of total
 change in mass not attributable to change in fat mass:
 
-$$\Delta L = \Delta M - \Delta F$$
+![\Delta L = \Delta M - \Delta F](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+%5CDelta+L+%3D+%5CDelta+M+-+%5CDelta+F)
 
-We make that substitution and isolate $F_f$.
+We make that substitution and isolate *F<sub>f</sub>*.
 
-$$
-\begin{align*}
+![\begin{align*}
 10.4 \ln{F_f} &= 10.4 \ln{F_i} + \Delta M - \left(F_f - F_i\right)
 \\\\
 F_f &= \exp{\left(\frac{10.4 \ln{F_i} + \Delta M + F_i - F_f}{10.4}\right)}
@@ -278,31 +284,30 @@ F_f &= \exp{\left(\frac{10.4 \ln{F_i} + \Delta M + F_i - F_f}{10.4}\right)}
   &= F_i \exp{\left(\frac{F_i}{10.4}\right)} \exp{\left(\frac{\Delta M}{10.4}\right)} / \exp{\left(\frac{F_f}{10.4}\right)}
 \\\\
 F_f \exp\left(\frac{F_f}{10.4}\right) &= F_i \exp\left(\frac{F_i}{10.4}\right) \exp\left(\frac{\Delta M}{10.4}\right)
-\end{align*}
-$$
+\end{align*}](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+%5Cbegin%7Balign%2A%7D%0A10.4+%5Cln%7BF_f%7D+%26%3D+10.4+%5Cln%7BF_i%7D+%2B+%5CDelta+M+-+%5Cleft%28F_f+-+F_i%5Cright%29%0A%5C%5C%5C%5C%0AF_f+%26%3D+%5Cexp%7B%5Cleft%28%5Cfrac%7B10.4+%5Cln%7BF_i%7D+%2B+%5CDelta+M+%2B+F_i+-+F_f%7D%7B10.4%7D%5Cright%29%7D%0A%5C%5C%0A++%26%3D+%5Cexp%7B%5Cleft%28%5Cln%7BF_i%7D+%2B+%5Cfrac%7B%5CDelta+M%7D%7B10.4%7D+%2B+%5Cfrac%7BF_i%7D%7B10.4%7D+-+%5Cfrac%7BF_f%7D%7B10.4%7D%5Cright%29%7D%0A%5C%5C%0A++%26%3D+F_i+%5Cexp%7B%5Cleft%28%5Cfrac%7BF_i%7D%7B10.4%7D%5Cright%29%7D+%5Cexp%7B%5Cleft%28%5Cfrac%7B%5CDelta+M%7D%7B10.4%7D%5Cright%29%7D+%2F+%5Cexp%7B%5Cleft%28%5Cfrac%7BF_f%7D%7B10.4%7D%5Cright%29%7D%0A%5C%5C%5C%5C%0AF_f+%5Cexp%5Cleft%28%5Cfrac%7BF_f%7D%7B10.4%7D%5Cright%29+%26%3D+F_i+%5Cexp%5Cleft%28%5Cfrac%7BF_i%7D%7B10.4%7D%5Cright%29+%5Cexp%5Cleft%28%5Cfrac%7B%5CDelta+M%7D%7B10.4%7D%5Cright%29%0A%5Cend%7Balign%2A%7D)
 
-Making the substitution $F_f = 10.4 u$,
+Making the substitution *F<sub>f</sub> = 10.4 u*,
 
-$$u \exp(u) = \frac{1}{10.4}\left(\ldots\right)$$
+![u \exp(u) = \frac{1}{10.4}\left(\ldots\right)](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+u+%5Cexp%28u%29+%3D+%5Cfrac%7B1%7D%7B10.4%7D%5Cleft%28%5Cldots%5Cright%29)
 
-For positive $u$, equations of the form $u\exp(u) = v$ have the
-unique solution $u = \mathop{\mathrm{W_0}}\left(v\right)$, where
-$\mathop{\mathrm{W}}$ is the Lambert $\mathop{\mathrm{W}}$ function.
+For positive *u*, equations of the form *u exp(u) = v* have the
+unique solution *u = W(v)*, where
+*W* is the Lambert *W* function.
 Back-substituting,
 
-$$F_f = 10.4 \mathop{\mathrm{W_0}}\left(\frac{F_i}{10.4} \exp\left(\frac{F_i}{10.4}\right) \exp\left(\frac{\Delta M}{10.4}\right)\right)$$
+![F_f = 10.4 \mathop{\mathrm{W_0}}\left(\frac{F_i}{10.4} \exp\left(\frac{F_i}{10.4}\right) \exp\left(\frac{\Delta M}{10.4}\right)\right)](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+F_f+%3D+10.4+W_0%5Cleft%28%5Cfrac%7BF_i%7D%7B10.4%7D+%5Cexp%5Cleft%28%5Cfrac%7BF_i%7D%7B10.4%7D%5Cright%29+%5Cexp%5Cleft%28%5Cfrac%7B%5CDelta+M%7D%7B10.4%7D%5Cright%29%5Cright%29)
 
 Hall et. al looked at studies of weight loss and found that this
 equation does accurately describe relative changes in fat and lean
 mass in a wide variety of body types.
 
-We know that $F_i = \mathit{BFP_i} \cdot \mathit{M_i}$ where 
-$\mathit{BFP_i}$ designates the initial
+We know that *F<sub>i</sub> = BFP<sub>i</sub> · M<sub>i</sub>* where 
+*BFP<sub>i</sub>* designates the initial
 body fat percentage. This is something we can estimate on the basis
 of other variables (see below) or rely on the user to input directly.
 The initial body weight is obviously available as we have the data
 that the user entered in the PyWeight log. Determining changes in
-body weight is of course one of the main functions of PyWeight ---
+body weight is of course one of the main functions of PyWeight —
 so putting all of this together, we can easily estimate the fraction
 of a user's weight loss which is due to fat loss.
 
@@ -310,10 +315,10 @@ The caloric deficit associated with that weight loss is therefore
 simply the sum of the loss associated with each source weighted
 according to its calorie density:
 
-$$C = 9441 \Delta F + 1820 \Delta L$$
+![C = 9441 \Delta F + 1820 \Delta L](https://render.githubusercontent.com/render/math?math=%5Ccolor%7Bblack%7D%5Cdisplaystyle+C+%3D+9441+%5CDelta+F+%2B+1820+%5CDelta+L)
 
-So we can calculate, for a given weight change $w$ over a period of
-$d$ days, the size of the daily caloric deficit associated with that
+So we can calculate, for a given weight change *w* over a period of
+*d* days, the size of the daily caloric deficit associated with that
 change. Since we can calculate the same value for the *desired*
 weight change over the same period, we can easily determine the
 difference between the goal and what was achieved and present this
@@ -376,7 +381,7 @@ good in the sense that they will still hone in on their desired
 outcome, but bad in the sense that they will end up thinking a 300
 calorie change is larger, or smaller, than it really is.
 
-Hall et. al[^6] think the 3500 calorie / pound estimate is quite
+Hall et. al<sup name="a6">[6](#f6)</sup> think the 3500 calorie / pound estimate is quite
 bad. They write,
 
 > The recommendation that an overweight or obese person should expend
@@ -398,7 +403,7 @@ naive as this, but there's no reason to treat this as an inherent
 flaw of the simple rule of thumb. Rather, given the assumption that
 an individual's TDEE is linearly related to their current weight,
 the 3500 calorie rule actually generates the rather beautiful
-differential equation and graph shown above --- where the number
+differential equation and graph shown above — where the number
 of calories you eat results in approaching an equilibrium weight.
 It's still wrong, but not as dangerously so as Hall et. al imagine.
 
@@ -417,7 +422,7 @@ body fat percentage using a variety of other variables. All of them
 have flaws. Some haven't been tested; others have been tested but
 have been found to be inaccurate.
 
-One of the more promising methods is by Lee et al.[^8] A number of
+One of the more promising methods is by Lee et al.<sup name="a8">[8](#f8)</sup> A number of
 issues has resulted in our ruling it out at present. The model is
 linear equation of a number of variables, but most of the other
 promising models show some non-linear effects. On the positive side,
@@ -428,12 +433,12 @@ all races other than the few considered by the model, and it is not
 obvious how to do this in a reasonable way. Some other potential
 issues are addressed in comments in the source file.
 
-At present PyWeight uses the CUN-BAE equation[^9]. This approach is
+At present PyWeight uses the CUN-BAE equation<sup name="a9">[9](#f9)</sup>. This approach is
 limited in that all the subjects in the study were white Americans,
 but this does have the benefit that race isn't an explicit variable
 in the model (which is at present unworkable for the reasons given
 above). This model has the strong benefit that it has been subjected
-to external validation by Cui et. al[^10] and found to be quite
+to external validation by Cui et. al<sup name="a10">[10](#f10)</sup> and found to be quite
 accurate, including surprisingly so for non-White Americans.
 
 This model is a quadratic equation in weight, age, height, and sex.
@@ -468,7 +473,7 @@ change over time.
 
 Rather than looking at day to day variations, which are almost
 impossible to measure with any accuracy, PyWeight estimates and
-provides feedback on weight changes over a longer period of time ---
+provides feedback on weight changes over a longer period of time —
 2 weeks by default.
 
 Asking PyWeight users to weigh themselves every two weeks would have
@@ -532,44 +537,45 @@ associated with the desired weight loss for the current period.
 Determining the daily number of calories the user should consider
 adding or removing from their intake is thereby made simple.
 
-[^1]: Hall, K D. “What is the required energy deficit per unit
-weight loss?.” *International journal of obesity* (2005) vol. 32,3
-(2008): 573-6. doi:10.1038/sj.ijo.0803720
+<b name="f1">1</b>  Hall, K D. “What is the required energy deficit per unit
+  weight loss?.” *International journal of obesity* (2005) vol. 32,3
+  (2008): 573-6. doi:10.1038/sj.ijo.0803720 [:leftwards_arrow_with_hook:](#a1)
 
-[^2]: The Body Weight Planner by the National Institute of Diabetes
-and Digestive and Kidney Diseases: <https://www.niddk.nih.gov/bwp>
+<b name="f2">2</b>  The Body Weight Planner by the National Institute of Diabetes
+  and Digestive and Kidney Diseases: <https://www.niddk.nih.gov/bwp> [:leftwards_arrow_with_hook:](#a2)
 
-[^3]: <https://adamfontenot.com/post/statistics-assisted_weight_loss_with_pyweight>
+<b name="f3">3</b>  <https://adamfontenot.com/post/statistics-assisted_weight_loss_with_pyweight> [:leftwards_arrow_with_hook:](#a3)
 
-[^4]: Weinsier, R L et al. “Do adaptive changes in metabolic rate
-favor weight regain in weight-reduced individuals? An examination
-of the set-point theory.” *The American journal of clinical
-nutrition* vol. 72,5 (2000): 1088-94. doi:10.1093/ajcn/72.5.1088
+<b name="f4">4</b>  Weinsier, R L et al. “Do adaptive changes in metabolic rate
+  favor weight regain in weight-reduced individuals? An examination
+  of the set-point theory.” *The American journal of clinical
+  nutrition* vol. 72,5 (2000): 1088-94. doi:10.1093/ajcn/72.5.1088 [:leftwards_arrow_with_hook:](#a4)
 
-[^5]: Hall, Kevin D. “Body fat and fat-free mass
-inter-relationships: Forbes's theory revisited.” *The British
-journal of nutrition* vol. 97,6 (2007): 1059-63.
-doi:10.1017/S0007114507691946
+<b name="f5">5</b>  Hall, Kevin D. “Body fat and fat-free mass
+  inter-relationships: Forbes's theory revisited.” *The British
+  journal of nutrition* vol. 97,6 (2007): 1059-63.
+  doi:10.1017/S0007114507691946 [:leftwards_arrow_with_hook:](#a5)
 
-[^6]: Hall, Kevin D et al. “Quantification of the effect of energy
-imbalance on bodyweight.” *Lancet* (London, England) vol. 378,9793
-(2011): 826-37. doi:10.1016/S0140-6736(11)60812-X
+<b name="f6">6</b>  Hall, Kevin D et al. “Quantification of the effect of energy
+  imbalance on bodyweight.” *Lancet* (London, England) vol. 378,9793
+  (2011): 826-37. doi:10.1016/S0140-6736(11)60812-X [:leftwards_arrow_with_hook:](#a6)
 
-[^7]: Forbes, G B. “Lean body mass-body fat interrelationships in
-humans.” *Nutrition reviews* vol. 45,8 (1987): 225-31.
-doi:10.1111/j.1753-4887.1987.tb02684.x
+<b name="f7">7</b>  Forbes, G B. “Lean body mass-body fat interrelationships in
+  humans.” *Nutrition reviews* vol. 45,8 (1987): 225-31.
+  doi:10.1111/j.1753-4887.1987.tb02684.x [:leftwards_arrow_with_hook:](#a7)
 
-[^8]: Lee, Dong Hoon et al. “Development and validation of
-anthropometric prediction equations for lean body mass, fat mass
-and percent fat in adults using the National Health and Nutrition
-Examination Survey (NHANES) 1999-2006.” *The British journal of
-nutrition* vol. 118,10 (2017): 858-866.
+<b name="f8">8</b>  Lee, Dong Hoon et al. “Development and validation of
+  anthropometric prediction equations for lean body mass, fat mass
+  and percent fat in adults using the National Health and Nutrition
+  Examination Survey (NHANES) 1999-2006.” *The British journal of
+  nutrition* vol. 118,10 (2017): 858-866. [:leftwards_arrow_with_hook:](#a8)
 
-[^9]: Gómez-Ambrosi, Javier et al. “Clinical usefulness of a new
-equation for estimating body fat.” *Diabetes care* vol. 35,2 (2012):
-383-8. doi:10.2337/dc11-1334
+<b name="f9">9</b>  Gómez-Ambrosi, Javier et al. “Clinical usefulness of a new
+  equation for estimating body fat.” *Diabetes care* vol. 35,2 (2012):
+  383-8. doi:10.2337/dc11-1334 [:leftwards_arrow_with_hook:](#a9)
 
-[^10]: Cui, Zhaohui et al. “Evaluation of anthropometric equations
-to assess body fat in adults: NHANES 1999-2004.” *Medicine and
-science in sports and exercise* vol. 46,6 (2014): 1147-58.
-doi:10.1249/MSS.0000000000000213
+<b name="f10">10</b>  Cui, Zhaohui et al. “Evaluation of anthropometric equations
+  to assess body fat in adults: NHANES 1999-2004.” *Medicine and
+  science in sports and exercise* vol. 46,6 (2014): 1147-58.
+  doi:10.1249/MSS.0000000000000213 [:leftwards_arrow_with_hook:](#a10)
+
