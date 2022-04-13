@@ -1,9 +1,8 @@
-:information_source: NOTICE
+:information_source: **NOTICE** : The normative version of this reference is in the [source tree](https://github.com/afontenot/pyweight/tree/main/docs).
 
-The normative version of this reference is in the [source tree](https://github.com/afontenot/pyweight/tree/main/docs).
+This file contains an attempt to rerender this information using Github's Markdown variant.
 
-This file contains an attempt to rerender this information using Github's Markdown variant. 
-The result is somewhat flawed, and probably won't work at all for users using dark mode.
+The result is somewhat flawed, and probably won't work at all for users using dark mode because of difficulties rendering math.
 
 # PyWeight Technical Concepts
 
